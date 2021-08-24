@@ -20,11 +20,17 @@ import { TypedEventFilter, TypedEvent, TypedListener } from "./commons";
 
 interface PokeMeReadyInterface extends ethers.utils.Interface {
   functions: {
+    "ETH()": FunctionFragment;
+    "gelato()": FunctionFragment;
     "pokeMe()": FunctionFragment;
   };
 
+  encodeFunctionData(functionFragment: "ETH", values?: undefined): string;
+  encodeFunctionData(functionFragment: "gelato", values?: undefined): string;
   encodeFunctionData(functionFragment: "pokeMe", values?: undefined): string;
 
+  decodeFunctionResult(functionFragment: "ETH", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: "gelato", data: BytesLike): Result;
   decodeFunctionResult(functionFragment: "pokeMe", data: BytesLike): Result;
 
   events: {};
@@ -74,22 +80,42 @@ export class PokeMeReady extends BaseContract {
   interface: PokeMeReadyInterface;
 
   functions: {
+    ETH(overrides?: CallOverrides): Promise<[string]>;
+
+    gelato(overrides?: CallOverrides): Promise<[string]>;
+
     pokeMe(overrides?: CallOverrides): Promise<[string]>;
   };
+
+  ETH(overrides?: CallOverrides): Promise<string>;
+
+  gelato(overrides?: CallOverrides): Promise<string>;
 
   pokeMe(overrides?: CallOverrides): Promise<string>;
 
   callStatic: {
+    ETH(overrides?: CallOverrides): Promise<string>;
+
+    gelato(overrides?: CallOverrides): Promise<string>;
+
     pokeMe(overrides?: CallOverrides): Promise<string>;
   };
 
   filters: {};
 
   estimateGas: {
+    ETH(overrides?: CallOverrides): Promise<BigNumber>;
+
+    gelato(overrides?: CallOverrides): Promise<BigNumber>;
+
     pokeMe(overrides?: CallOverrides): Promise<BigNumber>;
   };
 
   populateTransaction: {
+    ETH(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+
+    gelato(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+
     pokeMe(overrides?: CallOverrides): Promise<PopulatedTransaction>;
   };
 }
