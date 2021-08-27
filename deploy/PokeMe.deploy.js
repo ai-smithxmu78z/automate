@@ -34,4 +34,4 @@ module.exports.skip = async (hre) => {
 };
 
 module.exports.tags = ["PokeMe"];
-module.exports.dependencies = ["TaskTreasury"];
+// module.exports.dependencies = ["TaskTreasury"];
